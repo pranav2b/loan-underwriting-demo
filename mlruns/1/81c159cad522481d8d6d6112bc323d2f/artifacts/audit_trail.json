@@ -1,0 +1,46 @@
+{
+  "applicant_name": "Test Applicant",
+  "loan_amount": 500000.0,
+  "decision": {
+    "decision": "APPROVED",
+    "confidence": 0.95,
+    "risk_summary": "The applicant has a low credit risk classification with a favorable DTI ratio.",
+    "fraud_summary": "There are no fraud signals detected, indicating a low fraud risk.",
+    "rationale": "The applicant's DTI ratio is 14.12%, well below the 35% threshold, and their credit score is 710, which is acceptable. With a low risk classification and no defaults in the last three years, the overall risk profile is strong. Additionally, the fraud risk level is assessed as NONE, with a high confidence score of 0.95, further supporting the decision to approve the loan.",
+    "conditions": null,
+    "recommended_action": "Proceed with loan disbursement."
+  },
+  "agent_outputs": {
+    "1_document_parser": "APPLICANT PROFILE\n=================\nName: Test Applicant\nAge: 34\nEmployment Type: Salaried\nMonthly Income: 85000.0\nAnnual Income: 1020000.0\nYears at Job: 6.0\nEmployment Stability: HIGH\nCredit Score: 710\nExisting EMI: 12000.0\nExisting Loans: 1\nDefaults in Last 3 Years: NO\n\nLOAN REQUEST\n============\nLoan Amount: 500000.0\nLoan Purpose: Home Renovation\nTenure Months: 36\n\nCOMPUTED METRICS\n================\nDTI Ratio: 14.12%\nLoan-to-Income Ratio: 0.04\nAnnual Income: 1020000.0\n\nDATA VALIDATION\n===============\nAll required fields present: YES\nAnomalies detected: NONE",
+    "2_credit_analyst": "CREDIT RISK ASSESSMENT\n======================\nRisk Classification: LOW\nRisk Score: 3\n\nRISK FACTORS\n============\nPositive Factors:\n- Employment Stability: HIGH\n- DTI Ratio: < 30%\n\nNegative Factors:\n- Credit Score: 710 (neutral)\n\nKey Signals:\n- DTI Assessment: Positive signal (DTI < 30%)\n- Credit Score Assessment: Neutral (Credit score 650\u2013749)\n- Loan History Assessment: Positive (Existing loans = 1, no defaults)\n- Employment Assessment: Positive (Employment stability HIGH)\n\nSCORING RATIONALE\n=================\nThe applicant presents a low risk profile due to a strong employment stability and a favorable DTI ratio, which indicates a manageable debt load. Although the credit score is neutral, the absence of defaults and only one existing loan further supports a low risk classification, resulting in a final risk score of 3.",
+    "3_fraud_detector": "FRAUD SIGNAL ANALYSIS\n=====================\nFraud Risk Level: NONE\nConfidence Score: 0.95\n\nFLAGS RAISED\n============\nNONE\n\nSIGNAL DETAILS\n==============\nIncome vs Loan Check: PASS \u2014 Loan amount (500000) is less than 10 times the annual income (1020000), which is within acceptable limits.\nAge vs Income Check: PASS \u2014 Applicant age (34) is greater than 25, so this check does not raise any flags.\nEmployment vs Income Check: PASS \u2014 Applicant is salaried with a monthly income of 85000, which is reasonable and does not indicate any anomalies.\nMultiple Loans Check: PASS \u2014 Applicant has only 1 existing loan, which does not trigger any flags for multiple loans.\nRound Amount Check: PASS \u2014 Loan amount (500000) is not a perfectly round number (like 1000000 or 500000), so this check does not raise any flags.\nEmployment Stability Check: PASS \u2014 Applicant has 6 years at the current job, which indicates high employment stability and does not raise any flags.\n\nFRAUD ASSESSMENT SUMMARY\n========================\nThe overall fraud risk level is assessed as NONE, as there are no flags raised in any of the checks. The applicant demonstrates a stable employment history, a manageable debt-to-income ratio, and a reasonable loan request relative to their income. The confidence in this assessment is high at 0.95, indicating strong assurance in the absence of fraud signals.",
+    "4_decision_writer": "{\n  \"decision\": \"APPROVED\",\n  \"confidence\": 0.95,\n  \"risk_summary\": \"The applicant has a low credit risk classification with a favorable DTI ratio.\",\n  \"fraud_summary\": \"There are no fraud signals detected, indicating a low fraud risk.\",\n  \"rationale\": \"The applicant's DTI ratio is 14.12%, well below the 35% threshold, and their credit score is 710, which is acceptable. With a low risk classification and no defaults in the last three years, the overall risk profile is strong. Additionally, the fraud risk level is assessed as NONE, with a high confidence score of 0.95, further supporting the decision to approve the loan.\",\n  \"conditions\": null,\n  \"recommended_action\": \"Proceed with loan disbursement.\"\n}"
+  },
+  "timings": [
+    {
+      "agent_num": 1,
+      "output": "APPLICANT PROFILE\n=================\nName: Test Applicant\nAge: 34\nEmployment Type: Salaried\nMonthly Income: 85000.0\nAnnual Income: 1020000.0\nYears at Job: 6.0\nEmployment Stability: HIGH\nCredit Score: 710\nExisting EMI: 12000.0\nExisting Loans: 1\nDefaults in Last 3 Years: NO\n\nLOAN REQUEST\n============\nLoan Amount: 500000.0\nLoan Purpose: Home Renovation\nTenure Months: 36\n\nCOMPUTED METRICS\n================\nDTI Ratio: 14.12%\nLoan-to-Income Ratio: 0.04\nAnnual Income: 1020000.0\n\nDATA VALIDATION\n===============\nAll required fields present: YES\nAnomalies detected: NONE",
+      "time_seconds": 5.37
+    },
+    {
+      "agent_num": 2,
+      "output": "CREDIT RISK ASSESSMENT\n======================\nRisk Classification: LOW\nRisk Score: 3\n\nRISK FACTORS\n============\nPositive Factors:\n- Employment Stability: HIGH\n- DTI Ratio: < 30%\n\nNegative Factors:\n- Credit Score: 710 (neutral)\n\nKey Signals:\n- DTI Assessment: Positive signal (DTI < 30%)\n- Credit Score Assessment: Neutral (Credit score 650\u2013749)\n- Loan History Assessment: Positive (Existing loans = 1, no defaults)\n- Employment Assessment: Positive (Employment stability HIGH)\n\nSCORING RATIONALE\n=================\nThe applicant presents a low risk profile due to a strong employment stability and a favorable DTI ratio, which indicates a manageable debt load. Although the credit score is neutral, the absence of defaults and only one existing loan further supports a low risk classification, resulting in a final risk score of 3.",
+      "time_seconds": 0.0
+    },
+    {
+      "agent_num": 3,
+      "output": "FRAUD SIGNAL ANALYSIS\n=====================\nFraud Risk Level: NONE\nConfidence Score: 0.95\n\nFLAGS RAISED\n============\nNONE\n\nSIGNAL DETAILS\n==============\nIncome vs Loan Check: PASS \u2014 Loan amount (500000) is less than 10 times the annual income (1020000), which is within acceptable limits.\nAge vs Income Check: PASS \u2014 Applicant age (34) is greater than 25, so this check does not raise any flags.\nEmployment vs Income Check: PASS \u2014 Applicant is salaried with a monthly income of 85000, which is reasonable and does not indicate any anomalies.\nMultiple Loans Check: PASS \u2014 Applicant has only 1 existing loan, which does not trigger any flags for multiple loans.\nRound Amount Check: PASS \u2014 Loan amount (500000) is not a perfectly round number (like 1000000 or 500000), so this check does not raise any flags.\nEmployment Stability Check: PASS \u2014 Applicant has 6 years at the current job, which indicates high employment stability and does not raise any flags.\n\nFRAUD ASSESSMENT SUMMARY\n========================\nThe overall fraud risk level is assessed as NONE, as there are no flags raised in any of the checks. The applicant demonstrates a stable employment history, a manageable debt-to-income ratio, and a reasonable loan request relative to their income. The confidence in this assessment is high at 0.95, indicating strong assurance in the absence of fraud signals.",
+      "time_seconds": 0.0
+    },
+    {
+      "agent_num": 4,
+      "output": "{\n  \"decision\": \"APPROVED\",\n  \"confidence\": 0.95,\n  \"risk_summary\": \"The applicant has a low credit risk classification with a favorable DTI ratio.\",\n  \"fraud_summary\": \"There are no fraud signals detected, indicating a low fraud risk.\",\n  \"rationale\": \"The applicant's DTI ratio is 14.12%, well below the 35% threshold, and their credit score is 710, which is acceptable. With a low risk classification and no defaults in the last three years, the overall risk profile is strong. Additionally, the fraud risk level is assessed as NONE, with a high confidence score of 0.95, further supporting the decision to approve the loan.\",\n  \"conditions\": null,\n  \"recommended_action\": \"Proceed with loan disbursement.\"\n}",
+      "time_seconds": 0.0
+    }
+  ],
+  "total_time_seconds": 17.98,
+  "total_input_tokens": 0,
+  "total_output_tokens": 0,
+  "total_cost_usd": 0.0,
+  "error": false
+}

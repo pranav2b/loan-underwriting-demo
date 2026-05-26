@@ -1,0 +1,83 @@
+2026-05-20 16:45:07.726 Uvicorn server started on 0.0.0.0:8502
+\U0001f587 AgentOps: [34mSession Replay for default trace: https://app.agentops.ai/sessions?trace_id=6a9bc3a2a62c4e221cc7752c9b05a900[0m
+\U0001f587 AgentOps: [34mYou're on the agentops free plan \U0001f914[0m
+--- Logging error ---
+Traceback (most recent call last):
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\logging\__init__.py", line 1163, in emit
+    stream.write(msg + self.terminator)
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\U0001f914' in position 66: character maps to <undefined>
+Call stack:
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1032, in _bootstrap
+    self._bootstrap_inner()
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\Projects\loan-underwriting-demo\venv\Lib\site-packages\agentops\client\client.py", line 140, in run_async_auth
+    asyncio.run(self._fetch_auth_async(api_key))
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+  File "C:\Users\prana\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+  File "D:\Projects\loan-underwriting-demo\venv\Lib\site-packages\agentops\client\client.py", line 99, in _fetch_auth_async
+    response = await self.api.v3.fetch_auth_token(api_key)
+  File "D:\Projects\loan-underwriting-demo\venv\Lib\site-packages\agentops\client\api\versions\v3.py", line 57, in fetch_auth_token
+    logger.info(
+Message: "You're on the agentops free plan \U0001f914"
+Arguments: ()
+2026-05-20 16:45:41.837 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-05-20 16:45:42.035 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026/05/20 16:46:42 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+
+D:\Projects\loan-underwriting-demo\venv\Lib\site-packages\pydantic\main.py:250: UserWarning: function callbacks cannot be serialized and will prevent checkpointing. Use a module-level named function instead.
+  validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+[31;1m\U0001f587 AgentOps: Network error during span export: HTTPSConnectionPool(host='otlp.agentops.ai', port=443): Max retries exceeded with url: /v1/traces (Caused by NameResolutionError("HTTPSConnection(host='otlp.agentops.ai', port=443): Failed to resolve 'otlp.agentops.ai' ([Errno 11001] getaddrinfo failed)"))[0m
+[31;1m\U0001f587 AgentOps: Network error during span export: HTTPSConnectionPool(host='otlp.agentops.ai', port=443): Max retries exceeded with url: /v1/traces (Caused by NameResolutionError("HTTPSConnection(host='otlp.agentops.ai', port=443): Failed to resolve 'otlp.agentops.ai' ([Errno 11001] getaddrinfo failed)"))[0m
+[31;1m\U0001f587 AgentOps: Network error during span export: HTTPSConnectionPool(host='otlp.agentops.ai', port=443): Max retries exceeded with url: /v1/traces (Caused by NameResolutionError("HTTPSConnection(host='otlp.agentops.ai', port=443): Failed to resolve 'otlp.agentops.ai' ([Errno 11001] getaddrinfo failed)"))[0m
+[31;1m\U0001f587 AgentOps: Network error during span export: HTTPSConnectionPool(host='otlp.agentops.ai', port=443): Max retries exceeded with url: /v1/traces (Caused by NameResolutionError("HTTPSConnection(host='otlp.agentops.ai', port=443): Failed to resolve 'otlp.agentops.ai' ([Errno 11001] getaddrinfo failed)"))[0m
+2026-05-20 16:47:21.917 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-05-20 16:47:21.962 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.

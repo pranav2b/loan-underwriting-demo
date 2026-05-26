@@ -1,0 +1,46 @@
+{
+  "applicant_name": "Pranav Sharma",
+  "loan_amount": 500000.0,
+  "decision": {
+    "decision": "APPROVED",
+    "confidence": 0.95,
+    "risk_summary": "The applicant presents a low credit risk profile.",
+    "fraud_summary": "There is no fraud risk detected with high confidence.",
+    "rationale": "Pranav Sharma has a low DTI ratio of 14.12% and high employment stability, which are strong positive indicators. His credit score of 710 is in the neutral range but is supported by the absence of defaults in the last three years and only one existing loan. Given these factors, the overall risk classification is LOW, and the loan request meets the bank's criteria for approval.",
+    "conditions": null,
+    "recommended_action": "Proceed with loan disbursement."
+  },
+  "agent_outputs": {
+    "1_document_parser": "APPLICANT PROFILE\n=================\nName: Pranav Sharma\nAge: 34\nEmployment Type: Salaried\nMonthly Income: 85000.0\nAnnual Income: 1020000.0\nYears at Job: 6.0\nEmployment Stability: HIGH\nCredit Score: 710\nExisting EMI: 12000.0\nExisting Loans: 1\nDefaults in Last 3 Years: NO\n\nLOAN REQUEST\n============\nLoan Amount: 500000.0\nLoan Purpose: Home Renovation\nTenure Months: 36\n\nCOMPUTED METRICS\n================\nDTI Ratio: 14.12%\nLoan-to-Income Ratio: 0.0397\nAnnual Income: 1020000.0\n\nDATA VALIDATION\n===============\nAll required fields present: YES\nAnomalies detected: NONE",
+    "2_credit_analyst": "CREDIT RISK ASSESSMENT\n======================\nRisk Classification: LOW\nRisk Score: 3\n\nRISK FACTORS\n============\nPositive Factors:\n- High employment stability\n- Low DTI ratio\n\nNegative Factors:\n- Credit score in the neutral range\n\nKey Signals:\n- DTI Assessment: Positive signal due to a DTI ratio of 14.12%, indicating a low debt burden.\n- Credit Score Assessment: Neutral assessment with a credit score of 710, which is below the strong positive threshold.\n- Loan History Assessment: Positive as there are no defaults in the last 3 years and only one existing loan.\n- Employment Assessment: Positive due to high employment stability with 6 years at the current job.\n\nSCORING RATIONALE\n=================\nThe applicant, Pranav Sharma, presents a low risk profile primarily due to a low DTI ratio and high employment stability. Although the credit score is in the neutral range, the absence of defaults and minimal existing loans contribute to a final risk score of 3, classifying him as low risk.",
+    "3_fraud_detector": "FRAUD SIGNAL ANALYSIS\n=====================\nFraud Risk Level: NONE\nConfidence Score: 0.95\n\nFLAGS RAISED\n============\nNONE\n\nSIGNAL DETAILS\n==============\nIncome vs Loan Check: PASS \u2014 The loan amount of 500,000 is less than 10 times the annual income (1,020,000), indicating a reasonable loan request.\nAge vs Income Check: PASS \u2014 The applicant is 34 years old, which does not raise any concerns regarding early career income.\nEmployment vs Income Check: PASS \u2014 The applicant is salaried with a monthly income of 85,000, which is consistent with their employment status and does not indicate any anomalies.\nMultiple Loans Check: PASS \u2014 The applicant has only 1 existing loan, which is below the threshold for concern.\nRound Amount Check: PASS \u2014 The loan amount of 500,000 is a round number, but this is a soft flag and does not indicate fraud on its own.\nEmployment Stability Check: PASS \u2014 The applicant has been at their job for 6 years, indicating high employment stability.\n\nFRAUD ASSESSMENT SUMMARY\n========================\nThe overall fraud risk level for Pranav Sharma is assessed as NONE, with a high confidence score of 0.95. The applicant's profile shows no significant anomalies or inconsistencies, and all checks have passed, indicating a low likelihood of fraud.",
+    "4_decision_writer": "{\n  \"decision\": \"APPROVED\",\n  \"confidence\": 0.95,\n  \"risk_summary\": \"The applicant presents a low credit risk profile.\",\n  \"fraud_summary\": \"There is no fraud risk detected with high confidence.\",\n  \"rationale\": \"Pranav Sharma has a low DTI ratio of 14.12% and high employment stability, which are strong positive indicators. His credit score of 710 is in the neutral range but is supported by the absence of defaults in the last three years and only one existing loan. Given these factors, the overall risk classification is LOW, and the loan request meets the bank's criteria for approval.\",\n  \"conditions\": null,\n  \"recommended_action\": \"Proceed with loan disbursement.\"\n}"
+  },
+  "timings": [
+    {
+      "agent_num": 1,
+      "output": "APPLICANT PROFILE\n=================\nName: Pranav Sharma\nAge: 34\nEmployment Type: Salaried\nMonthly Income: 85000.0\nAnnual Income: 1020000.0\nYears at Job: 6.0\nEmployment Stability: HIGH\nCredit Score: 710\nExisting EMI: 12000.0\nExisting Loans: 1\nDefaults in Last 3 Years: NO\n\nLOAN REQUEST\n============\nLoan Amount: 500000.0\nLoan Purpose: Home Renovation\nTenure Months: 36\n\nCOMPUTED METRICS\n================\nDTI Ratio: 14.12%\nLoan-to-Income Ratio: 0.0397\nAnnual Income: 1020000.0\n\nDATA VALIDATION\n===============\nAll required fields present: YES\nAnomalies detected: NONE",
+      "time_seconds": 14.77
+    },
+    {
+      "agent_num": 2,
+      "output": "CREDIT RISK ASSESSMENT\n======================\nRisk Classification: LOW\nRisk Score: 3\n\nRISK FACTORS\n============\nPositive Factors:\n- High employment stability\n- Low DTI ratio\n\nNegative Factors:\n- Credit score in the neutral range\n\nKey Signals:\n- DTI Assessment: Positive signal due to a DTI ratio of 14.12%, indicating a low debt burden.\n- Credit Score Assessment: Neutral assessment with a credit score of 710, which is below the strong positive threshold.\n- Loan History Assessment: Positive as there are no defaults in the last 3 years and only one existing loan.\n- Employment Assessment: Positive due to high employment stability with 6 years at the current job.\n\nSCORING RATIONALE\n=================\nThe applicant, Pranav Sharma, presents a low risk profile primarily due to a low DTI ratio and high employment stability. Although the credit score is in the neutral range, the absence of defaults and minimal existing loans contribute to a final risk score of 3, classifying him as low risk.",
+      "time_seconds": 0.0
+    },
+    {
+      "agent_num": 3,
+      "output": "FRAUD SIGNAL ANALYSIS\n=====================\nFraud Risk Level: NONE\nConfidence Score: 0.95\n\nFLAGS RAISED\n============\nNONE\n\nSIGNAL DETAILS\n==============\nIncome vs Loan Check: PASS \u2014 The loan amount of 500,000 is less than 10 times the annual income (1,020,000), indicating a reasonable loan request.\nAge vs Income Check: PASS \u2014 The applicant is 34 years old, which does not raise any concerns regarding early career income.\nEmployment vs Income Check: PASS \u2014 The applicant is salaried with a monthly income of 85,000, which is consistent with their employment status and does not indicate any anomalies.\nMultiple Loans Check: PASS \u2014 The applicant has only 1 existing loan, which is below the threshold for concern.\nRound Amount Check: PASS \u2014 The loan amount of 500,000 is a round number, but this is a soft flag and does not indicate fraud on its own.\nEmployment Stability Check: PASS \u2014 The applicant has been at their job for 6 years, indicating high employment stability.\n\nFRAUD ASSESSMENT SUMMARY\n========================\nThe overall fraud risk level for Pranav Sharma is assessed as NONE, with a high confidence score of 0.95. The applicant's profile shows no significant anomalies or inconsistencies, and all checks have passed, indicating a low likelihood of fraud.",
+      "time_seconds": 0.0
+    },
+    {
+      "agent_num": 4,
+      "output": "{\n  \"decision\": \"APPROVED\",\n  \"confidence\": 0.95,\n  \"risk_summary\": \"The applicant presents a low credit risk profile.\",\n  \"fraud_summary\": \"There is no fraud risk detected with high confidence.\",\n  \"rationale\": \"Pranav Sharma has a low DTI ratio of 14.12% and high employment stability, which are strong positive indicators. His credit score of 710 is in the neutral range but is supported by the absence of defaults in the last three years and only one existing loan. Given these factors, the overall risk classification is LOW, and the loan request meets the bank's criteria for approval.\",\n  \"conditions\": null,\n  \"recommended_action\": \"Proceed with loan disbursement.\"\n}",
+      "time_seconds": 0.0
+    }
+  ],
+  "total_time_seconds": 37.86,
+  "total_input_tokens": 0,
+  "total_output_tokens": 0,
+  "total_cost_usd": 0.0,
+  "error": false
+}

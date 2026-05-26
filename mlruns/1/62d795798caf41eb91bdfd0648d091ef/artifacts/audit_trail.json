@@ -1,0 +1,46 @@
+{
+  "applicant_name": "Test",
+  "loan_amount": 400000,
+  "decision": {
+    "decision": "REFERRED",
+    "confidence": 0.85,
+    "risk_summary": "The applicant has a moderate risk classification due to a neutral credit score.",
+    "fraud_summary": "The fraud risk level is assessed as NONE with a high confidence score.",
+    "rationale": "The applicant's DTI ratio of 12.50% is favorable, indicating a low debt burden. However, the risk classification is MODERATE due to a neutral credit score of 720. While there are positive factors such as high employment stability and no defaults in the last three years, the combination of a moderate risk classification and a borderline DTI ratio warrants further human review.",
+    "conditions": "Review the applicant's credit history for any additional context that may affect the risk classification.",
+    "recommended_action": "Conduct a manual review of the applicant's credit history and assess any additional factors before making a final lending decision."
+  },
+  "agent_outputs": {
+    "1_document_parser": "APPLICANT PROFILE\n=================\nName: Test\nAge: 30\nEmployment Type: Salaried\nMonthly Income: 80000\nAnnual Income: 960000\nYears at Job: 5\nEmployment Stability: HIGH\nCredit Score: 720\nExisting EMI: 10000\nExisting Loans: 1\nDefaults in Last 3 Years: NO\n\nLOAN REQUEST\n============\nLoan Amount: 400000\nLoan Purpose: Education\nTenure Months: 24\n\nCOMPUTED METRICS\n================\nDTI Ratio: 12.50%\nLoan-to-Income Ratio: 0.04\nAnnual Income: 960000\n\nDATA VALIDATION\n===============\nAll required fields present: YES\nAnomalies detected: NONE",
+    "2_credit_analyst": "CREDIT RISK ASSESSMENT\n======================\nRisk Classification: MODERATE\nRisk Score: 5\n\nRISK FACTORS\n============\nPositive Factors:\n- Employment Stability: HIGH\n- DTI Ratio: < 30%\n\nNegative Factors:\n- Credit Score: 720 (neutral)\n\nKey Signals:\n- DTI Assessment: Positive signal (DTI < 30%)\n- Credit Score Assessment: Neutral (Credit score 650\u2013749)\n- Loan History Assessment: Positive (Existing loans = 1, no defaults)\n- Employment Assessment: Positive (Employment stability HIGH)\n\nSCORING RATIONALE\n=================\nThe applicant has a moderate risk score of 5 due to a neutral credit score and a strong positive signal from the DTI ratio, indicating a low debt burden. The employment stability is high, which further supports the applicant's creditworthiness. Overall, while there are some positive factors, the neutral credit score keeps the risk classification at moderate.",
+    "3_fraud_detector": "FRAUD SIGNAL ANALYSIS\n=====================\nFraud Risk Level: NONE\nConfidence Score: 0.95\n\nFLAGS RAISED\n============\nNONE\n\nSIGNAL DETAILS\n==============\nIncome vs Loan Check: PASS \u2014 Loan amount (400000) is less than 10 times the annual income (9600000).\nAge vs Income Check: PASS \u2014 Applicant age (30) is greater than 25 and monthly income (80000) is reasonable for this age.\nEmployment vs Income Check: PASS \u2014 Applicant is salaried with a monthly income (80000) that is not excessively high.\nMultiple Loans Check: PASS \u2014 Existing loans (1) are less than 3, and the applicant is requesting a new loan.\nRound Amount Check: PASS \u2014 Loan amount (400000) is not a perfectly round number.\nEmployment Stability Check: PASS \u2014 Years at job (5) indicate high employment stability.\n\nFRAUD ASSESSMENT SUMMARY\n========================\nThe overall fraud risk level is assessed as NONE, with a high confidence score of 0.95. The applicant's profile shows no anomalies or inconsistencies, and all checks have passed, indicating a low likelihood of fraud. The applicant's employment stability and reasonable income further support this assessment.",
+    "4_decision_writer": "{\n  \"decision\": \"REFERRED\",\n  \"confidence\": 0.85,\n  \"risk_summary\": \"The applicant has a moderate risk classification due to a neutral credit score.\",\n  \"fraud_summary\": \"The fraud risk level is assessed as NONE with a high confidence score.\",\n  \"rationale\": \"The applicant's DTI ratio of 12.50% is favorable, indicating a low debt burden. However, the risk classification is MODERATE due to a neutral credit score of 720. While there are positive factors such as high employment stability and no defaults in the last three years, the combination of a moderate risk classification and a borderline DTI ratio warrants further human review.\",\n  \"conditions\": \"Review the applicant's credit history for any additional context that may affect the risk classification.\",\n  \"recommended_action\": \"Conduct a manual review of the applicant's credit history and assess any additional factors before making a final lending decision.\"\n}"
+  },
+  "timings": [
+    {
+      "agent_num": 1,
+      "output": "APPLICANT PROFILE\n=================\nName: Test\nAge: 30\nEmployment Type: Salaried\nMonthly Income: 80000\nAnnual Income: 960000\nYears at Job: 5\nEmployment Stability: HIGH\nCredit Score: 720\nExisting EMI: 10000\nExisting Loans: 1\nDefaults in Last 3 Years: NO\n\nLOAN REQUEST\n============\nLoan Amount: 400000\nLoan Purpose: Education\nTenure Months: 24\n\nCOMPUTED METRICS\n================\nDTI Ratio: 12.50%\nLoan-to-Income Ratio: 0.04\nAnnual Income: 960000\n\nDATA VALIDATION\n===============\nAll required fields present: YES\nAnomalies detected: NONE",
+      "time_seconds": 4.69
+    },
+    {
+      "agent_num": 2,
+      "output": "CREDIT RISK ASSESSMENT\n======================\nRisk Classification: MODERATE\nRisk Score: 5\n\nRISK FACTORS\n============\nPositive Factors:\n- Employment Stability: HIGH\n- DTI Ratio: < 30%\n\nNegative Factors:\n- Credit Score: 720 (neutral)\n\nKey Signals:\n- DTI Assessment: Positive signal (DTI < 30%)\n- Credit Score Assessment: Neutral (Credit score 650\u2013749)\n- Loan History Assessment: Positive (Existing loans = 1, no defaults)\n- Employment Assessment: Positive (Employment stability HIGH)\n\nSCORING RATIONALE\n=================\nThe applicant has a moderate risk score of 5 due to a neutral credit score and a strong positive signal from the DTI ratio, indicating a low debt burden. The employment stability is high, which further supports the applicant's creditworthiness. Overall, while there are some positive factors, the neutral credit score keeps the risk classification at moderate.",
+      "time_seconds": 0.0
+    },
+    {
+      "agent_num": 3,
+      "output": "FRAUD SIGNAL ANALYSIS\n=====================\nFraud Risk Level: NONE\nConfidence Score: 0.95\n\nFLAGS RAISED\n============\nNONE\n\nSIGNAL DETAILS\n==============\nIncome vs Loan Check: PASS \u2014 Loan amount (400000) is less than 10 times the annual income (9600000).\nAge vs Income Check: PASS \u2014 Applicant age (30) is greater than 25 and monthly income (80000) is reasonable for this age.\nEmployment vs Income Check: PASS \u2014 Applicant is salaried with a monthly income (80000) that is not excessively high.\nMultiple Loans Check: PASS \u2014 Existing loans (1) are less than 3, and the applicant is requesting a new loan.\nRound Amount Check: PASS \u2014 Loan amount (400000) is not a perfectly round number.\nEmployment Stability Check: PASS \u2014 Years at job (5) indicate high employment stability.\n\nFRAUD ASSESSMENT SUMMARY\n========================\nThe overall fraud risk level is assessed as NONE, with a high confidence score of 0.95. The applicant's profile shows no anomalies or inconsistencies, and all checks have passed, indicating a low likelihood of fraud. The applicant's employment stability and reasonable income further support this assessment.",
+      "time_seconds": 0.0
+    },
+    {
+      "agent_num": 4,
+      "output": "{\n  \"decision\": \"REFERRED\",\n  \"confidence\": 0.85,\n  \"risk_summary\": \"The applicant has a moderate risk classification due to a neutral credit score.\",\n  \"fraud_summary\": \"The fraud risk level is assessed as NONE with a high confidence score.\",\n  \"rationale\": \"The applicant's DTI ratio of 12.50% is favorable, indicating a low debt burden. However, the risk classification is MODERATE due to a neutral credit score of 720. While there are positive factors such as high employment stability and no defaults in the last three years, the combination of a moderate risk classification and a borderline DTI ratio warrants further human review.\",\n  \"conditions\": \"Review the applicant's credit history for any additional context that may affect the risk classification.\",\n  \"recommended_action\": \"Conduct a manual review of the applicant's credit history and assess any additional factors before making a final lending decision.\"\n}",
+      "time_seconds": 0.0
+    }
+  ],
+  "total_time_seconds": 22.13,
+  "total_input_tokens": 0,
+  "total_output_tokens": 0,
+  "total_cost_usd": 0.0,
+  "error": false
+}

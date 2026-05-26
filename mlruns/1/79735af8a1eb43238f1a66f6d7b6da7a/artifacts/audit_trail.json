@@ -1,0 +1,46 @@
+{
+  "applicant_name": "Rajesh Sharma",
+  "loan_amount": 500000.0,
+  "decision": {
+    "decision": "APPROVED",
+    "confidence": 1.0,
+    "risk_summary": "The applicant has a low risk classification with a favorable credit profile.",
+    "fraud_summary": "There are no fraud risks associated with this application.",
+    "rationale": "Rajesh Sharma has a DTI ratio of 14.12%, which is well below the 35% threshold, and a credit score of 710, which is above the required 700. His employment stability is high, and he has no defaults in the last three years. The overall risk classification is LOW, and there are no fraud flags raised, leading to a strong recommendation for approval.",
+    "conditions": null,
+    "recommended_action": "Proceed with loan disbursement."
+  },
+  "agent_outputs": {
+    "1_document_parser": "APPLICANT PROFILE\n=================\nName: Rajesh Sharma\nAge: 34\nEmployment Type: Salaried\nMonthly Income: 85000.0\nAnnual Income: 1020000.0\nYears at Job: 6.0\nEmployment Stability: HIGH\nCredit Score: 710\nExisting EMI: 12000.0\nExisting Loans: 1\nDefaults in Last 3 Years: NO\n\nLOAN REQUEST\n============\nLoan Amount: 500000.0\nLoan Purpose: Home Renovation\nTenure Months: 36\n\nCOMPUTED METRICS\n================\nDTI Ratio: 14.12%\nLoan-to-Income Ratio: 0.04\nAnnual Income: 1020000.0\n\nDATA VALIDATION\n===============\nAll required fields present: YES\nAnomalies detected: NONE",
+    "2_credit_analyst": "CREDIT RISK ASSESSMENT\n======================\nRisk Classification: LOW\nRisk Score: 3\n\nRISK FACTORS\n============\nPositive Factors:\n- Employment Stability: HIGH\n- DTI Ratio: < 30%\n\nNegative Factors:\n- Credit Score: 710 (neutral)\n\nKey Signals:\n- DTI Assessment: Positive signal (DTI < 30%)\n- Credit Score Assessment: Neutral (Credit score 650\u2013749)\n- Loan History Assessment: Positive (Existing loans = 1, no defaults)\n- Employment Assessment: Positive (Employment stability HIGH)\n\nSCORING RATIONALE\n=================\nThe applicant, Rajesh Sharma, presents a strong credit profile with a low DTI ratio and high employment stability, which are significant positive factors. Although his credit score is neutral, the overall assessment leads to a low risk classification with a risk score of 3, indicating a favorable creditworthiness for the loan request.",
+    "3_fraud_detector": "FRAUD SIGNAL ANALYSIS\n=====================\nFraud Risk Level: NONE\nConfidence Score: 1.0\n\nFLAGS RAISED\n============\nNONE\n\nSIGNAL DETAILS\n==============\nIncome vs Loan Check: PASS \u2014 Loan amount (500000) is not greater than 10 times annual income (1020000).\nAge vs Income Check: PASS \u2014 Applicant age (34) is greater than 25 and monthly income (85000) is reasonable for this age.\nEmployment vs Income Check: PASS \u2014 Applicant is salaried with a monthly income (85000) that is not excessively high for employment type.\nMultiple Loans Check: PASS \u2014 Existing loans (1) are less than 3, and the applicant is requesting a new loan.\nRound Amount Check: PASS \u2014 Loan amount (500000) is not a perfectly round number (e.g., 1000000).\nEmployment Stability Check: PASS \u2014 Years at job (6) is greater than 1, and the loan amount is reasonable.\n\nFRAUD ASSESSMENT SUMMARY\n========================\nThe overall fraud risk level for Rajesh Sharma is assessed as NONE, with a high confidence score of 1.0. The applicant's profile shows no anomalies or inconsistencies, and all checks have passed, indicating a low likelihood of fraud in this loan application.",
+    "4_decision_writer": "{\n  \"decision\": \"APPROVED\",\n  \"confidence\": 1.0,\n  \"risk_summary\": \"The applicant has a low risk classification with a favorable credit profile.\",\n  \"fraud_summary\": \"There are no fraud risks associated with this application.\",\n  \"rationale\": \"Rajesh Sharma has a DTI ratio of 14.12%, which is well below the 35% threshold, and a credit score of 710, which is above the required 700. His employment stability is high, and he has no defaults in the last three years. The overall risk classification is LOW, and there are no fraud flags raised, leading to a strong recommendation for approval.\",\n  \"conditions\": null,\n  \"recommended_action\": \"Proceed with loan disbursement.\"\n}"
+  },
+  "timings": [
+    {
+      "agent_num": 1,
+      "output": "APPLICANT PROFILE\n=================\nName: Rajesh Sharma\nAge: 34\nEmployment Type: Salaried\nMonthly Income: 85000.0\nAnnual Income: 1020000.0\nYears at Job: 6.0\nEmployment Stability: HIGH\nCredit Score: 710\nExisting EMI: 12000.0\nExisting Loans: 1\nDefaults in Last 3 Years: NO\n\nLOAN REQUEST\n============\nLoan Amount: 500000.0\nLoan Purpose: Home Renovation\nTenure Months: 36\n\nCOMPUTED METRICS\n================\nDTI Ratio: 14.12%\nLoan-to-Income Ratio: 0.04\nAnnual Income: 1020000.0\n\nDATA VALIDATION\n===============\nAll required fields present: YES\nAnomalies detected: NONE",
+      "time_seconds": 7.92
+    },
+    {
+      "agent_num": 2,
+      "output": "CREDIT RISK ASSESSMENT\n======================\nRisk Classification: LOW\nRisk Score: 3\n\nRISK FACTORS\n============\nPositive Factors:\n- Employment Stability: HIGH\n- DTI Ratio: < 30%\n\nNegative Factors:\n- Credit Score: 710 (neutral)\n\nKey Signals:\n- DTI Assessment: Positive signal (DTI < 30%)\n- Credit Score Assessment: Neutral (Credit score 650\u2013749)\n- Loan History Assessment: Positive (Existing loans = 1, no defaults)\n- Employment Assessment: Positive (Employment stability HIGH)\n\nSCORING RATIONALE\n=================\nThe applicant, Rajesh Sharma, presents a strong credit profile with a low DTI ratio and high employment stability, which are significant positive factors. Although his credit score is neutral, the overall assessment leads to a low risk classification with a risk score of 3, indicating a favorable creditworthiness for the loan request.",
+      "time_seconds": 0.0
+    },
+    {
+      "agent_num": 3,
+      "output": "FRAUD SIGNAL ANALYSIS\n=====================\nFraud Risk Level: NONE\nConfidence Score: 1.0\n\nFLAGS RAISED\n============\nNONE\n\nSIGNAL DETAILS\n==============\nIncome vs Loan Check: PASS \u2014 Loan amount (500000) is not greater than 10 times annual income (1020000).\nAge vs Income Check: PASS \u2014 Applicant age (34) is greater than 25 and monthly income (85000) is reasonable for this age.\nEmployment vs Income Check: PASS \u2014 Applicant is salaried with a monthly income (85000) that is not excessively high for employment type.\nMultiple Loans Check: PASS \u2014 Existing loans (1) are less than 3, and the applicant is requesting a new loan.\nRound Amount Check: PASS \u2014 Loan amount (500000) is not a perfectly round number (e.g., 1000000).\nEmployment Stability Check: PASS \u2014 Years at job (6) is greater than 1, and the loan amount is reasonable.\n\nFRAUD ASSESSMENT SUMMARY\n========================\nThe overall fraud risk level for Rajesh Sharma is assessed as NONE, with a high confidence score of 1.0. The applicant's profile shows no anomalies or inconsistencies, and all checks have passed, indicating a low likelihood of fraud in this loan application.",
+      "time_seconds": 0.0
+    },
+    {
+      "agent_num": 4,
+      "output": "{\n  \"decision\": \"APPROVED\",\n  \"confidence\": 1.0,\n  \"risk_summary\": \"The applicant has a low risk classification with a favorable credit profile.\",\n  \"fraud_summary\": \"There are no fraud risks associated with this application.\",\n  \"rationale\": \"Rajesh Sharma has a DTI ratio of 14.12%, which is well below the 35% threshold, and a credit score of 710, which is above the required 700. His employment stability is high, and he has no defaults in the last three years. The overall risk classification is LOW, and there are no fraud flags raised, leading to a strong recommendation for approval.\",\n  \"conditions\": null,\n  \"recommended_action\": \"Proceed with loan disbursement.\"\n}",
+      "time_seconds": 0.0
+    }
+  ],
+  "total_time_seconds": 36.0,
+  "total_input_tokens": 0,
+  "total_output_tokens": 0,
+  "total_cost_usd": 0.0,
+  "error": false
+}

@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(& \"D:\\\\Projects\\\\loan-underwriting-demo\\\\venv\\\\Scripts\\\\python.exe\" -c \"import crewai; import agentops; import mlflow; from langchain_openai import ChatOpenAI; print\\('deps ok'\\)\" 2>&1)",
+      "PowerShell(& \"D:\\\\Projects\\\\loan-underwriting-demo\\\\venv\\\\Scripts\\\\pip.exe\" install crewai agentops mlflow streamlit python-dotenv tiktoken pandas plotly langchain-openai 2>&1 | Select-Object -Last 20)",
+      "PowerShell(cd D:\\\\Projects\\\\loan-underwriting-demo; Write-Host \"=== app_loan.py ===\"; Select-String -Path app_loan.py -Pattern \"st\\\\.\\(form|columns|empty|success|warning|error|session_state|rerun|button|metric|expander|tabs\\)\" | Select-Object -First 30 | ForEach-Object { $_.Line.Trim\\(\\) }; Write-Host \"\"; Write-Host \"=== app_audit.py ===\"; Select-String -Path app_audit.py -Pattern \"st\\\\.\\(tabs|dataframe|link_button|json|metric|expander\\)\" | Select-Object -First 20 | ForEach-Object { $_.Line.Trim\\(\\) })",
+      "PowerShell(Start-Sleep -Seconds 5; Invoke-WebRequest -Uri \"http://localhost:8501\" -UseBasicParsing -TimeoutSec 5 | Select-Object -ExpandProperty StatusCode)",
+      "PowerShell(cd D:\\\\Projects\\\\loan-underwriting-demo; Start-Process -FilePath \".\\\\venv\\\\Scripts\\\\streamlit.exe\" -ArgumentList \"run\",\"app_loan.py\",\"--server.port\",\"8501\",\"--server.headless\",\"true\" -RedirectStandardOutput \"$env:TEMP\\\\streamlit_out.txt\" -RedirectStandardError \"$env:TEMP\\\\streamlit_err.txt\" -PassThru | Select-Object Id)",
+      "PowerShell(Get-Content *)",
+      "PowerShell(cd D:\\\\Projects\\\\loan-underwriting-demo; $env:PYTHONIOENCODING=\"utf-8\"; .\\\\venv\\\\Scripts\\\\python.exe _test_run.py 2>&1)",
+      "PowerShell(cd D:\\\\Projects\\\\loan-underwriting-demo; $env:PYTHONIOENCODING=\"utf-8\"; .\\\\venv\\\\Scripts\\\\python.exe -m py_compile app_loan.py; .\\\\venv\\\\Scripts\\\\python.exe -m py_compile app_audit.py; Write-Host \"both compile ok\")",
+      "PowerShell(cd D:\\\\Projects\\\\loan-underwriting-demo; $env:PYTHONIOENCODING=\"utf-8\"; .\\\\venv\\\\Scripts\\\\python.exe _test_run.py)",
+      "Bash(venv/Scripts/python -c \"from crewai.tasks.task_output import TaskOutput; import inspect; print\\(inspect.getsource\\(TaskOutput\\)\\)\")",
+      "Bash(venv/Scripts/python -c \"import crewai; print\\(crewai.__version__\\)\")",
+      "Bash(venv/Scripts/python -c \"from crewai.crews.crew_output import CrewOutput; import inspect; print\\(inspect.getsource\\(CrewOutput\\)\\)\")",
+      "Bash(venv/Scripts/python -c \"from crewai.utilities.token_counter_callback import TokenCalcHandler; import inspect; print\\(inspect.getsource\\(TokenCalcHandler\\)\\)\")",
+      "Bash(venv/Scripts/python -c \"from crewai.utilities.token_counter_callback import UsageMetrics; import inspect; print\\(inspect.getsource\\(UsageMetrics\\)\\)\")",
+      "Bash(venv/Scripts/python -c \"from crewai.types.usage_metrics import UsageMetrics; import inspect; print\\(inspect.getsource\\(UsageMetrics\\)\\)\")",
+      "Bash(venv/Scripts/python -c ' *)",
+      "Bash(venv/Scripts/python test_run.py)",
+      "Bash(grep -v \"^$\")",
+      "Bash(venv/Scripts/python -m streamlit run app_audit.py --server.port 8502 --server.headless true)",
+      "Bash(curl -s http://localhost:8502)",
+      "Bash(venv/Scripts/python -m py_compile app_audit.py)",
+      "Bash(venv/Scripts/python -m py_compile crew/underwriting_crew.py)",
+      "Bash(venv/Scripts/python -m py_compile mlflow_logger.py)",
+      "Bash(venv/Scripts/python -m py_compile app_loan.py)"
+    ]
+  }
+}
